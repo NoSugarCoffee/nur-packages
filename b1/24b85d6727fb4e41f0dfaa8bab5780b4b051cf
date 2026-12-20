@@ -1,0 +1,19 @@
+.github/workflows/ci.yml
+  s_3a69c81df776dc::t_da2a385cbbd3dd 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "b124b85d6727fb4e41f0dfaa8bab5780b4b051cf",
+  "prompts": {},
+  "sessions": {
+    "s_3a69c81df776dc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4f3a3343-309d-42bf-993b-8186178aa1e3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "NoSugarCoffee <25247325+NoSugarCoffee@users.noreply.github.com>"
+    }
+  }
+}
