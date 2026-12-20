@@ -1,0 +1,21 @@
+.github/workflows/update.yml
+  s_3a69c81df776dc::t_25024e88a59943 39
+pkgs/cua-driver/pin.json
+  s_3a69c81df776dc::t_25024e88a59943 7,16-19,24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "0125058566bb7ebd655165bd67ef1c0c5ccf695e",
+  "prompts": {},
+  "sessions": {
+    "s_3a69c81df776dc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4f3a3343-309d-42bf-993b-8186178aa1e3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "NoSugarCoffee <25247325+NoSugarCoffee@users.noreply.github.com>"
+    }
+  }
+}
