@@ -36,7 +36,7 @@ jobs:
         if: steps.bump.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
-          branch: update/pins
+          branch: update/pins-proof-green
           delete-branch: true
           title: "chore(pkgs): bump release pins"
           commit-message: |
