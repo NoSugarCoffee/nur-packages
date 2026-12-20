@@ -1,0 +1,19 @@
+pkgs/cua-driver/package.nix
+  s_75d119d3dc6589::t_bb4296a2f08072 32,102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "8512b1cf74095a08e8a2e65f5d964ebf6d6e73b2",
+  "prompts": {},
+  "sessions": {
+    "s_75d119d3dc6589": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ddc0534-b617-45b8-bbd5-e14ca76ed26e",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "NoSugarCoffee <25247325+NoSugarCoffee@users.noreply.github.com>"
+    }
+  }
+}
