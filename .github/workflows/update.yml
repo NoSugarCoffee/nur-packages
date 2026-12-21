@@ -18,15 +18,17 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    env:
-      # Opens and merges the PR. With the workflow token the PR would trigger
-      # no CI, so main's required checks would never report on it.
-      UPDATE_PAT: ${{ secrets.UPDATE_PAT }}
     steps:
-      - if: env.UPDATE_PAT == ''
+      # Opens and merges the PR. With the workflow token the PR would trigger
+      # no CI, so main's required checks would never report on it. Scope the
+      # write token to this check and the two consumers below — not job-wide.
+      - env:
+          UPDATE_PAT: ${{ secrets.UPDATE_PAT }}
         run: |
-          echo "::error::The UPDATE_PAT secret is not set, so the update PR could not trigger CI. Add a token with contents and pull-requests write access to this repository as the UPDATE_PAT Actions secret."
-          exit 1
+          if [ -z "$UPDATE_PAT" ]; then
+            echo "::error::The UPDATE_PAT secret is not set, so the update PR could not trigger CI. Add a token with contents and pull-requests write access to this repository as the UPDATE_PAT Actions secret."
+            exit 1
+          fi
       - uses: actions/checkout@v6
       - uses: cachix/install-nix-action@v31
 
@@ -42,7 +44,7 @@ jobs:
         if: steps.bump.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
-          token: ${{ env.UPDATE_PAT }}
+          token: ${{ secrets.UPDATE_PAT }}
           branch: update/pins
           delete-branch: true
           title: "chore(pkgs): bump release pins"
@@ -57,7 +59,7 @@ jobs:
       # build in ci.yml), so a failed one leaves the PR open and red.
       - if: steps.pr.outputs.pull-request-number
         env:
-          GH_TOKEN: ${{ env.UPDATE_PAT }}
+          GH_TOKEN: ${{ secrets.UPDATE_PAT }}
           PR_NUMBER: ${{ steps.pr.outputs.pull-request-number }}
         run: gh pr merge "$PR_NUMBER" --auto --squash --delete-branch
 
