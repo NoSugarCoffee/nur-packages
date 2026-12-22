@@ -1,0 +1,23 @@
+README.md
+  s_7d5b47f7333390::t_1e8cfa394d516a 27
+pkgs/vicinae/package.nix
+  s_7d5b47f7333390::t_e0cc40e5f83004 1-50
+pkgs/vicinae/pin.json
+  s_7d5b47f7333390::t_baeb6367ea612f 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "e516c4c486b6d0c100454465b5599f3bb5f3f4e6",
+  "prompts": {},
+  "sessions": {
+    "s_7d5b47f7333390": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8f9db1f3-b7be-4f13-bf8e-2781bebe07ec",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "NoSugarCoffee <25247325+NoSugarCoffee@users.noreply.github.com>"
+    }
+  }
+}
